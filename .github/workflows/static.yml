@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: npm install --legacy-peer-deps && npm install --no-save react-is
       - name: Build Vite app for GitHub Pages
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
