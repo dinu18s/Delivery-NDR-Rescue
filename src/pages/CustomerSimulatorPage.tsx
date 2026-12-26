@@ -88,7 +88,7 @@ export const CustomerSimulatorPage: React.FC<Props> = ({ initialAwb }) => {
         </div>
         {selectedAwb && (
           <a
-            href={`/chat?awb=${encodeURIComponent(selectedAwb)}`}
+            href={`${import.meta.env.BASE_URL}chat?awb=${encodeURIComponent(selectedAwb)}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-200 text-xs font-medium"

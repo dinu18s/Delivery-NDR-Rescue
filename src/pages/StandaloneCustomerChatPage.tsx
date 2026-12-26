@@ -36,7 +36,7 @@ export const StandaloneCustomerChatPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#060b18] p-2 sm:p-4 flex flex-col items-center">
       <div className="w-full max-w-md flex items-center justify-between mb-2 px-1">
-        <a href="/" className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-cyan-200">
+        <a href={import.meta.env.BASE_URL} className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-cyan-200">
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Operations Console
         </a>
         <span className="text-[11px] text-slate-400">Customer WhatsApp View</span>

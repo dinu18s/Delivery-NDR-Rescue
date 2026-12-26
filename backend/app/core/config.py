@@ -57,7 +57,11 @@ class Settings:
     ESTIMATED_RTO_SAVINGS_PER_SHIPMENT_INR: float = float(os.getenv("ESTIMATED_RTO_SAVINGS_PER_SHIPMENT_INR", "175.0"))
 
     PILOT_PACK_DIR: Path = ROOT_DIR / "pilot_pack"
-    FRONTEND_DIST_DIR: Path = ROOT_DIR / "frontend" / "dist"
+    FRONTEND_DIST_DIR: Path = (
+        ROOT_DIR / "frontend" / "dist"
+        if (ROOT_DIR / "frontend" / "dist").exists()
+        else ROOT_DIR / "dist"
+    )
 
 
 @lru_cache()

@@ -18,7 +18,7 @@ import {
   User,
   X,
 } from 'lucide-react';
-import { API_BASE, api } from './api/client';
+import { API_BASE, api, isStaticAdapterActive } from './api/client';
 import type { DashboardOverview } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OverviewPage } from './pages/OverviewPage';
@@ -95,6 +95,9 @@ export const DashboardShell: React.FC = () => {
 
   // Live WebSocket updates + fallback polling
   useEffect(() => {
+    if (isStaticAdapterActive()) {
+      return;
+    }
     let ws: WebSocket | null = null;
     try {
       const wsBase = API_BASE
@@ -327,6 +330,15 @@ export const DashboardShell: React.FC = () => {
 
         {/* Page Body */}
         <main className="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto">
+          {isStaticAdapterActive() && (
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                <strong>Static Browser Adapter Mode:</strong> Running in-browser demo dataset &amp; multilingual AI simulator
+                (no live Python FastAPI backend reachable on this static host).
+              </span>
+              <span className="font-mono text-[11px] text-amber-300">browser_static_adapter</span>
+            </div>
+          )}
           {activeNav === 'overview' && (
             <OverviewPage
               data={overview}
@@ -368,7 +380,9 @@ export const DashboardShell: React.FC = () => {
 };
 
 export function App() {
-  const isStandaloneChat = typeof window !== 'undefined' && window.location.pathname.startsWith('/chat');
+  const isStandaloneChat =
+    typeof window !== 'undefined' &&
+    (window.location.pathname === '/chat' || window.location.pathname.endsWith('/chat'));
   return <ErrorBoundary>{isStandaloneChat ? <StandaloneCustomerChatPage /> : <DashboardShell />}</ErrorBoundary>;
 }
 

@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { App } from './App';
@@ -11,6 +12,7 @@ describe('Dellivery NDR Rescue Frontend', () => {
         if (url.includes('/health')) {
           return Promise.resolve({
             ok: true,
+            headers: new Headers({ 'content-type': 'application/json' }),
             json: () =>
               Promise.resolve({
                 ok: true,
@@ -26,11 +28,13 @@ describe('Dellivery NDR Rescue Frontend', () => {
         if (url.includes('/api/brands')) {
           return Promise.resolve({
             ok: true,
+            headers: new Headers({ 'content-type': 'application/json' }),
             json: () => Promise.resolve({ items: [{ id: 1, name: 'boAt' }] }),
           });
         }
         return Promise.resolve({
           ok: true,
+          headers: new Headers({ 'content-type': 'application/json' }),
           json: () =>
             Promise.resolve({
               kpis: {
@@ -79,5 +83,22 @@ describe('Dellivery NDR Rescue Frontend', () => {
     expect(screen.getByText('Overview')).toBeInTheDocument();
     expect(screen.getByText('NDR Management')).toBeInTheDocument();
     expect(screen.getByText('Evaluation Center')).toBeInTheDocument();
+  });
+
+  it('falls back cleanly to staticAdapter when backend returns 404 HTML', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve({
+          ok: false,
+          status: 404,
+          headers: new Headers({ 'content-type': 'text/html' }),
+          json: () => Promise.reject(new Error('not json')),
+        }),
+      ),
+    );
+    render(<App />);
+    expect(await screen.findByText('Operations Command Overview')).toBeInTheDocument();
+    expect(screen.getAllByText(/browser_static_adapter/i).length).toBeGreaterThanOrEqual(1);
   });
 });
